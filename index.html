@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vox · Ethos</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: auto; height: 100dvh; max-width: 1020px; padding: 0 20px;
+    display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 28px; grid-template-rows: auto minmax(0, 1fr) auto; background: #f9f9f5;
+    color: #202f29; font: 16px/1.55 system-ui, sans-serif }
+  header, form { display: flex; align-items: center; gap: 12px }
+  header { grid-column: 1 / -1; padding: 18px 0; border-bottom: 1px solid #dfe2da }
+  strong { font: bold 32px Georgia; letter-spacing: -2px }
+  small, #status { color: #54665d; font-size: 13px }
+  #status { margin-left: auto; text-align: right }
+  main { overflow: auto; padding: 16px 4px; scrollbar-width: thin }
+  main:empty::before { content: 'Start a conversation'; display: block;
+    text-align: center; margin-top: 28vh; font: 30px Georgia; letter-spacing: -1px }
+  article { margin: 0 0 28px }
+  p { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere }
+  .user { width: fit-content; max-width: 85%; margin: 0 0 20px auto; padding: 10px 16px;
+    border-radius: 18px 18px 4px 18px; background: #e5ede5 }
+  b { font-size: 14px; color: #166448 }
+  form { padding: 10px; background: white; border: 1px solid #cdd6ce;
+    border-radius: 18px; margin: 12px 0 22px; box-shadow: 0 4px 16px #283f3009 }
+  form:focus-within { border-color: #538775 }
+  textarea { flex: 1; min-width: 0; resize: none; padding: 8px; font: inherit;
+    color: inherit; border: none; outline: none }
+  button { font: 600 14px system-ui; background: #155e47; color: white;
+    padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer }
+  button:disabled { opacity: .5; cursor: default }
+  #cancel { background: #913c30 }
+  aside { grid-row: 2 / 4; min-height: 0; display: flex; flex-direction: column; gap: 12px;
+    padding: 18px 16px 18px 0; border-right: 1px solid #dfe2da }
+  nav { overflow: auto; scrollbar-width: thin }
+  nav button { display: block; text-align: left; background: transparent; color: inherit;
+    width: 100%; padding: 10px 12px; margin-bottom: 4px }
+  nav small { display: block; font-weight: 400; margin-top: 3px }
+  nav button:hover { background: #eff1ea }
+  nav [aria-current=true] { background: #e0ede4; color: #155e47 }
+  @media (max-width: 680px) {
+    body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 0 12px }
+    aside { grid-row: 2; flex-direction: row; padding: 10px 0; border: 0; gap: 6px }
+    nav { display: flex; gap: 4px }
+    aside button { flex: none; padding: 8px 10px; white-space: nowrap }
+    nav button { width: auto; margin: 0 }
+  }
+</style>
+<header><strong>Vox</strong><small>Ethos</small><span id="status" role="status">Loading history…</span></header>
+<aside>
+  <button id="new" disabled>+ New session</button>
+  <nav aria-label="Sessions"></nav>
+</aside>
+<main aria-label="Conversation"></main>
+<form>
+  <textarea disabled rows="2" aria-label="Message" placeholder="Message Ethos" required></textarea>
+  <button id="send" disabled>Send</button>
+  <button id="cancel" type="button" hidden>Stop</button>
+</form>
+<script type="module" src="/chat.js"></script>
+</html>
